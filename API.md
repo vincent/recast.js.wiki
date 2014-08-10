@@ -1,0 +1,1 @@
+<a name="recast.settings" href="API#recast.settings">#</a> recast.<b>settings</b>(<i>options</i>)
