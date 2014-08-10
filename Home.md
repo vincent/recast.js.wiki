@@ -20,7 +20,7 @@
 * [recast.setPolyFlagsByRef](API#recast.setPolyFlagsByRef) - Set flags on a single polygon
 * [recast.findPath](API#recast.findPath) - Find a path between two points
 
-## basic agents operations
+## Basic agents operations
 * [recast.addAgent](API#recast.addAgent) - Add an agent
 * [recast.updateCrowdAgentParameters](API#recast.updateCrowdAgentParameters) - Add an agent settings
 * [recast.removeCrowdAgent](API#recast.removeCrowdAgent) - Remove an agent
