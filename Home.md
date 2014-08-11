@@ -1,5 +1,34 @@
 # Welcome to the recast.js wiki!
 
+# What is this all about
+
+Recast.js is meant to be used with a file describing a scene geometry. Using the [recastnavigation](https://github.com/memononen/recastnavigation) library, it will deduce a navigation mesh - a set of polygons on which your characters can move.
+Once this navigation mesh is computed, it is possible to use builtin pathfinding operations like "find the shortest path between point A and point B", taking into account various user-defined parameters like obstacles, slopes, and off-mesh connections.
+If you decide to use it to animate your scene characters, it also provides a complete crowd system capable of managing all your characters movements using per-characters settings (speed, radius, ...)
+
+# Getting started
+
+Assuming you've got an .obj file describing your scene geometry, you can get a Recast instance with:
+
+{{{js
+    var recast = new Recast();
+    recast.OBJLoader( 'path/to/geometry.obj', function() {
+        // recast is ready
+
+        // get a random navigable point A
+        recast.getRandomPoint( function (x, y, z) {
+            
+            // find the shortest route from origin to point A
+            recast.findPath( 0, 0, 0,   x, y, z,  function ( route ) {
+
+                console.log( "The shortest from origin to A contains", route.length, "corners" );
+                console.log( "These corners are", route );
+            })
+
+        })
+    })
+}}}
+
 # API
 
 `new Recast()` Create a new instance
