@@ -71,6 +71,13 @@ recast.OBJLoader( 'path/to/geometry.obj', function () {
 ## Off-mesh connections
 * [recast.addOffMeshConnection](API#recast.addOffMeshConnection) - Add an off-mesh connection
 
+## Zones
+* [recast.Zone](API#recast.Zone) - Create a new zone
+* [zone.isWalkable](API#recast.Zone) - Test if a zone is walkable
+* [zone.is](API#recast.Zone) - Test a specific flag
+* [zone.setFlags](API#recast.Zone) - Set specified flags
+* [zone.clearFlags](API#recast.Zone) - Clear specified flags
+* [zone.toggleFlags](API#recast.Zone) - Toggle specified flags
 
 # Troubleshooting
 
