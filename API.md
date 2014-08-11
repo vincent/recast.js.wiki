@@ -1,6 +1,8 @@
 ## General
 <a name="recast.settings" href="API#recast.settings">#</a> recast.<b>settings</b>(<i>options</i>)
 
+***
+
 Apply new navigation mesh settings. It is required to `build()` the navmesh to have them applied.<br>
 Supported options are:
 * cellSize : 
