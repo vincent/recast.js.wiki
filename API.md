@@ -253,4 +253,48 @@ recast.vent.on('update', function (all_agents) {
 })
 ```
 
+## Zones
+
+A Recast.js zone is a collection of some navigation mesh polygons. It can be used to quickly toggle flags on some polygons. Please note that these polygons do not necessarily match the original geometry vertices.
+
+To easily define zones from your navigation mesh, it is recommended to use the [recast.js editor](https://github.com/vincent/recastjs-editor)
+
+***
+
+<a name="recast.Zone" href="API#recast.Zone">#</a> new recast.<b>Zone</b>( <i>name</i>, <i>data</i> )
+
+Create a new zone named `name` described by the `data` object. This object is required to have a `refs` attribute - an array of polygon references - and 
+`flags` a flags bitmask.
+
+<a name="Zone.Zone" href="API#recast.Zone">#</a> new recast.<b>Zone</b>( <i>name</i>, <i>data</i> )
+
+***
+
+<a name="Zone.isWalkable" href="API#Zone.isWalkable">#</a> zone.<b>isWalkable</b>( )
+
+Returns `true` if this zone is walkable.
+
+***
+
+<a name="Zone.is" href="API#Zone.is">#</a> zone.<b>is</b>( <i>flag</i> )
+
+Returns `true` if this `flag` is applied on this zone.
+
+***
+
+<a name="Zone.setFlags" href="API#Zone.setFlags">#</a> zone.<b>setFlags</b>( <i>flags</i> )
+
+Set the specified `flags` on this zone.
+
+***
+
+<a name="Zone.clearFlags" href="API#Zone.clearFlags">#</a> zone.<b>clearFlags</b>( <i>flags</i> )
+
+Remove the specified `flags` from this zone.
+
+***
+
+<a name="Zone.toggleFlags" href="API#Zone.toggleFlags">#</a> zone.<b>toggleFlags</b>( <i>flags</i> )
+
+Toggle the specified `flags` on this zone.
 
