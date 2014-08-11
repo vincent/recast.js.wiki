@@ -77,4 +77,4 @@ recast.OBJLoader( 'path/to/geometry.obj', function () {
 Some tips to help you getting rid of well-known traps
 
 * test your geometry in [Recast](https://github.com/memononen/recastnavigation) - it is easily runnable on Windows, MacOS and Linux
-* adjust setting wisely. Again, test them in Recast if are not sure.
+* adjust setting wisely. Again, test them in Recast if you are not sure.
