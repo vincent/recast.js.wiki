@@ -7,8 +7,8 @@
 ### Parameters types
 * coordinates and extends are specified in floats, in the geometry datum
 * other values are integers
-* flags are specified in bitmasks combinations of `recast` values:
 
+* flags are specified in bitmasks combinations of `recast` values:
     recast.FLAG_WALK    
     recast.FLAG_SWIM    
     recast.FLAG_DOOR    
