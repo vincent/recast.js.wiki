@@ -2,7 +2,7 @@
 
 # What is this all about
 
-Recast.js is meant to be used with a file describing a scene geometry. Using the [recastnavigation](https://github.com/memononen/recastnavigation) library, it will deduce a navigation mesh - a set of polygons on which your characters can move.
+In a game context, Recast.js is meant to be used with a file describing a scene geometry. Using the [recastnavigation](https://github.com/memononen/recastnavigation) library, it will deduce a navigation mesh - a set of polygons on which your characters can move.
 
 Once this navigation mesh is computed, it is possible to use built-in pathfinding operations like "find the shortest path between point A and point B", taking into account various user-defined variables like obstacles, slopes, and off-mesh connections.
 
