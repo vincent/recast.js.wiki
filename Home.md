@@ -15,20 +15,20 @@ Assuming you've got an .obj file describing your scene geometry, you can get a R
 ```js
 var recast = new Recast();
 recast.OBJLoader( 'path/to/geometry.obj', function () {
-    // recast is ready
+  // recast is ready
 
-    // get a random navigable point A
-    recast.getRandomPoint( function (x, y, z) {
-        
-        // find the shortest route from origin to point A
-        // we asume 0,0,0 is a navigable point
-        recast.findPath( 0, 0, 0,   x, y, z,   function ( route ) {
+  // get a random navigable point A
+  recast.getRandomPoint( function (x, y, z) {
+    
+    // find the shortest route from origin to point A
+    // we asume 0,0,0 is a navigable point
+    recast.findPath( 0, 0, 0,   x, y, z,   function ( route ) {
 
-            console.log( "The shortest route contains", route.length, "corners" );
-            console.log( "These corners are", route );
-        })
-
+      console.log( "The shortest route contains", route.length, "corners" );
+      console.log( "These corners are", route );
     })
+
+  })
 })
 ```
 
