@@ -1,5 +1,3 @@
-# Welcome to the recast.js wiki!
-
 # What is this all about
 
 In a game context, Recast.js is meant to be used with a file describing a scene geometry. Using the [recastnavigation](https://github.com/memononen/recastnavigation) library, it will deduce a navigation mesh - a set of polygons on which your characters can move.
@@ -73,3 +71,10 @@ recast.OBJLoader( 'path/to/geometry.obj', function () {
 ## Off-mesh connections
 * [recast.addOffMeshConnection](API#recast.addOffMeshConnection) - Add an off-mesh connection
 
+
+# Troubleshooting
+
+Some tips to help you getting rid of well-known traps
+
+* test your geometry in [Recast](https://github.com/memononen/recastnavigation) - it is easily runnable on Windows, MacOS and Linux
+* adjust setting wisely. Again, test them in Recast if are not sure.
