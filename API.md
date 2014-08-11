@@ -1,6 +1,8 @@
 ## General
 
-    var recast = new Recast(optionnal_path_to_worker) // Creates a new instance
+```js
+var recast = new Recast(optionnal_path_to_worker) // Creates a new instance
+```
 
 ***
 
@@ -28,16 +30,18 @@ Have a look to [Mikko's post about settings](http://digestingduck.blogspot.fr/20
 <br>
 Supported options and their default value are:
 
-    cellSize        :  0.3   // voxelization cell size 
-    cellHeight      :  0.2   // voxelization cell height
-    agentHeight     :  2.0   // agent capsule  height
-    agentRadius     :  0.4   // agent capsule  radius
-    agentMaxClimb   :  0.9   // how high steps agents can climb, in voxels
-    agentMaxSlope   : 30.0   // maximum slope angle, in degrees
-    regionMinSize   :  8.0   // minimum isolated region size that is still kept
-    regionMergeSize : 20.0   // how large regions can be still merged
-    edgeMaxLen      : 12.0   // maximum edge length, in voxels
-    edgeMaxError    :  1.3   // how loosely the simplification is done
+```js
+cellSize        :  0.3   // voxelization cell size 
+cellHeight      :  0.2   // voxelization cell height
+agentHeight     :  2.0   // agent capsule  height
+agentRadius     :  0.4   // agent capsule  radius
+agentMaxClimb   :  0.9   // how high steps agents can climb, in voxels
+agentMaxSlope   : 30.0   // maximum slope angle, in degrees
+regionMinSize   :  8.0   // minimum isolated region size that is still kept
+regionMergeSize : 20.0   // how large regions can be still merged
+edgeMaxLen      : 12.0   // maximum edge length, in voxels
+edgeMaxError    :  1.3   // how loosely the simplification is done
+```
 
 ***
 
@@ -81,10 +85,12 @@ Find the nearest navigable point. `callback` is called with 3 arguments `x, y, z
 
 Find the nearest navigable polygon. `callback` is called with 1 argument `polygon`.
 
-    callback(polygon) {
-        polygon.ref      // the polygon_id,
-        polygon.vertices // array of vertices
-    }
+```js
+callback(polygon) {
+    polygon.ref      // the polygon_id,
+    polygon.vertices // array of vertices
+}
+```
 
 ***
 
@@ -92,10 +98,12 @@ Find the nearest navigable polygon. `callback` is called with 1 argument `polygo
 
 Find all or up to `max` nearest polygons from `near` point. `callback` is called with 1 argument: an array of polygons.
 
-    callback(polygons) {
-        polygon[0].ref      // the polygon_id,
-        polygon[0].vertices // array of vertices
-    }
+```js
+callback(polygons) {
+    polygon[0].ref      // the polygon_id,
+    polygon[0].vertices // array of vertices
+}
+```
 
 ***
 
@@ -115,10 +123,12 @@ Set flags on a single polygon.
 
 Find a all - or up to `max` - `waypoints` points between two points. `callback` is called with 1 argument: an array of waypoints.
 
-    callback(waypoints) {
-        waypoints[0] == { x:value, y:value, z:value }
-        ...
-    }
+```js
+callback(waypoints) {
+    waypoints[0] == { x:value, y:value, z:value }
+    ...
+}
+```
 
 ## Basic agents operations
 
@@ -126,13 +136,15 @@ Find a all - or up to `max` - `waypoints` points between two points. `callback` 
 
 Add an agent on the navmesh and returns its `agent_id`. Supported options are:
 
-    position: { x:0, y:0, z:0 }, // initial position
-    radius: 0.8,                 // agent radius
-    height: 0.5,                 // agent height
-    maxAcceleration: 1.0,        // maximum acceleration factor
-    maxSpeed: 2.0,               // maximum speed
-    updateFlags: 0,              // update flags
-    separationWeight: 20.0       // separation factor
+```js
+position: { x:0, y:0, z:0 }, // initial position
+radius: 0.8,                 // agent radius
+height: 0.5,                 // agent height
+maxAcceleration: 1.0,        // maximum acceleration factor
+maxSpeed: 2.0,               // maximum speed
+updateFlags: 0,              // update flags
+separationWeight: 20.0       // separation factor
+```
 
 ***
 
@@ -171,13 +183,15 @@ Tick the crowd system, and update all its agents positions. It internally emits 
 
 Retrieve all crowd agents. `callback` is called with 1 argument: an array containing all agents with their position, speed, velocity and neighbors count.
 
-    callback(agents) {
-        agents[0].position      // current position
-        agents[0].velocity      // current velocity
-        agents[0].neighbors     // number of current neighbors
-        agents[0].desiredSpeed  // desired speed
-        ...
-    }
+```js
+callback(agents) {
+    agents[0].position      // current position
+    agents[0].velocity      // current velocity
+    agents[0].neighbors     // number of current neighbors
+    agents[0].desiredSpeed  // desired speed
+    ...
+}
+```
 
 ***
 
@@ -215,24 +229,28 @@ Remove all temporary obstacles.
 
 <a name="recast.addOffMeshConnection" href="API#recast.addOffMeshConnection">#</a> recast.<b>addOffMeshConnection</b>( <i>from_x</i>, <i>from_y</i>, <i>from_z</i>, <i>to_x</i>, <i>to_y</i>, <i>to_z</i>, <i>radius</i>, <i>both_directions</i> )
 
-Add an off-mesh connection. If `both_directions` is true, connection will available in both directions.
+Add an off-mesh connection. If `both_directions` is true, connection will available in both directions. It is required to build() the navmesh to have them applied.
 
 ## Events
 
-`recast.vent` is an event emmitter on which you should listen for `update` events, to retrieve and apply all agents positions.
+`recast.vent` is an event emitter on which you should listen for `update` events, to retrieve and apply all agents positions.
 
-    recast.vent.on('update', function (all_agents) {
+```js
+recast.vent.on('update', function (all_agents) {
+
+    for (var i = 0; i < all_agents.length; i++) {
     
-        for (var i = 0; i < all_agents.length; i++) {
+        var agent     = all_agents[i];
+        var character = scene.characters[agent.idx];
         
-            var agent     = all_agents[i];
-            var character = scene.characters[agent.idx];
-            
-            // apply new position
-            character.position.copy(agent.position);
-      
-            // apply rotation from velocity
-            var angle = Math.atan2(- agent.velocity.y, agent.velocity.x);
-            character.rotation.y = angle;
-        }
-    })
+        // apply new position
+        character.position.copy(agent.position);
+  
+        // apply rotation from velocity
+        var angle = Math.atan2(- agent.velocity.y, agent.velocity.x);
+        character.rotation.y = angle;
+    }
+})
+```
+
+
