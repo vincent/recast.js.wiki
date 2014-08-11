@@ -266,8 +266,6 @@ To easily define zones from your navigation mesh, it is recommended to use the [
 Create a new zone named `name` described by the `data` object. This object is required to have a `refs` attribute - an array of polygon references - and 
 `flags` a flags bitmask.
 
-<a name="Zone.Zone" href="API#recast.Zone">#</a> new recast.<b>Zone</b>( <i>name</i>, <i>data</i> )
-
 ***
 
 <a name="Zone.isWalkable" href="API#Zone.isWalkable">#</a> zone.<b>isWalkable</b>( )
