@@ -7,14 +7,16 @@
 ### Parameters types
 * coordinates and extends are specified in floats, in the geometry datum
 * other values are integers
+* flags and areas types are specified in bitmasks combinations of
 
-* flags are specified in bitmasks combinations of `recast` values:
-    recast.FLAG_WALK    
-    recast.FLAG_SWIM    
-    recast.FLAG_DOOR    
-    recast.FLAG_JUMP    
-    recast.FLAG_DISABLED
-    recast.FLAG_ALL
+ - recast.FLAG_WALK    
+ - recast.FLAG_SWIM    
+ - recast.FLAG_DOOR    
+ - recast.FLAG_JUMP    
+ - recast.FLAG_DISABLED
+ - recast.FLAG_ALL
+
+You can mix multiple flags with `flags = recast.FLAG_WALK | recast.FLAG_JUMP`
 
 ***
 
