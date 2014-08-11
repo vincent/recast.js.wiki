@@ -37,13 +37,13 @@ Load an `OBJ` directly with its content. Useful in some cases when you want to m
 
 ***
 
-<a name="recast.buildSolo" href="API#recast.buildSolo">#</a> recast.<b>buildSolo</b>()
+<a name="recast.buildSolo" href="API#recast.buildSolo">#</a> recast.<b>buildSolo</b>( )
 
 Build a single-object navigation mesh. It's generally slower to generate than a tiled navmesh and faster to update, but disable some features like temporary obstacles (unlikely to change limitation).
 
 ***
 
-<a name="recast.buildTiled" href="API#recast.buildTiled">#</a> recast.<b>buildTiled</b>()
+<a name="recast.buildTiled" href="API#recast.buildTiled">#</a> recast.<b>buildTiled</b>( )
 
 Build a tiled navigation mesh. It's generally faster to generate than a solo navmesh and slower to update, but disable some features like off-mesh connections (current limitation, likely to be enabled in the future).
 
@@ -95,7 +95,7 @@ Set flags on a single polygon.
 
 ***
 
-<a name="recast.findPath" href="API#recast.findPath">#</a> recast.<b>findPath</b>( <i>from_x</i>, <i>from_y</i>, <i>from_z</i>, <i>to_x</i>, <i>to_y</i>, <i>to_z</i>, <i>int max</i>, <i>callback</i> )
+<a name="recast.findPath" href="API#recast.findPath">#</a> recast.<b>findPath</b>( <i>from_x</i>, <i>from_y</i>, <i>from_z</i>, <i>to_x</i>, <i>to_y</i>, <i>to_z</i>, <i>max</i>, <i>callback</i> )
 
 Find a all - or up to `max` - `waypoints` points between two points. `callback` is called with 1 argument: an array of waypoints.
 
@@ -120,26 +120,26 @@ Add an agent on the navmesh and returns its `agent_id`. Supported options are:
 
 ***
 
-<a name="recast.updateCrowdAgentParameters" href="API#recast.updateCrowdAgentParameters">#</a> recast.<b>updateCrowdAgentParameters</b>( <i>int agent_id</i>, <i>options</i> )
+<a name="recast.updateCrowdAgentParameters" href="API#recast.updateCrowdAgentParameters">#</a> recast.<b>updateCrowdAgentParameters</b>( <i>agent_id</i>, <i>options</i> )
 
 Update an agent settings.
 
 ***
 
-<a name="recast.removeCrowdAgent" href="API#recast.removeCrowdAgent">#</a> recast.<b>removeCrowdAgent</b>( <i>int agent_id</i> )
+<a name="recast.removeCrowdAgent" href="API#recast.removeCrowdAgent">#</a> recast.<b>removeCrowdAgent</b>( <i>agent_id</i> )
 
 Remove an agent from the crowd
 
 
 ## Crowd
 
-<a name="recast.initCrowd" href="API#recast.initCrowd">#</a> recast.<b>initCrowd</b>( <i>int max</i>, <i>radius</i> )
+<a name="recast.initCrowd" href="API#recast.initCrowd">#</a> recast.<b>initCrowd</b>( <i>max</i>, <i>radius</i> )
 
 Initialize the crowd system with a maximum of `max` agents and a radius reference of `radius`.
 
 ***
 
-<a name="recast.crowdRequestMoveTarget" href="API#recast.crowdRequestMoveTarget">#</a> recast.<b>crowdRequestMoveTarget</b>( <i>int agent_id</i>, <i>dest_x</i>, <i>dest_y</i>, <i>dest_z</i> )
+<a name="recast.crowdRequestMoveTarget" href="API#recast.crowdRequestMoveTarget">#</a> recast.<b>crowdRequestMoveTarget</b>( <i>agent_id</i>, <i>dest_x</i>, <i>dest_y</i>, <i>dest_z</i> )
 
 Set `agent_id`'s destination to `dest` point.
 
@@ -165,7 +165,7 @@ Retrieve all crowd agents. `callback` is called with 1 argument: an array contai
 
 ***
 
-<a name="recast.requestMoveVelocity" href="API#recast.requestMoveVelocity">#</a> recast.<b>requestMoveVelocity</b>( <i>int agent_id</i>, <i>x</i>, <i>y</i>, <i>z</i> )
+<a name="recast.requestMoveVelocity" href="API#recast.requestMoveVelocity">#</a> recast.<b>requestMoveVelocity</b>( <i>agent_id</i>, <i>x</i>, <i>y</i>, <i>z</i> )
 
 Set an agent's velocity. You can use this method to set an agent movements from gamepad values.
 
@@ -178,7 +178,7 @@ Add a temporary obstacle at desired position with a specified radius.
 
 ***
 
-<a name="recast.removeTempObstacle" href="API#recast.removeTempObstacle">#</a> recast.<b>removeTempObstacle</b>( <i>int obstacle_id</i> )
+<a name="recast.removeTempObstacle" href="API#recast.removeTempObstacle">#</a> recast.<b>removeTempObstacle</b>( <i>obstacle_id</i> )
 
 Remove `obstacle_id` temporary obstacle.
 
@@ -197,7 +197,7 @@ Remove all temporary obstacles.
 
 ## Off-mesh connections
 
-<a name="recast.addOffMeshConnection" href="API#recast.addOffMeshConnection">#</a> recast.<b>addOffMeshConnection</b>( <i>from_x</i>, <i>from_y</i>, <i>from_z</i>, <i>to_x</i>, <i>to_y</i>, <i>to_z</i>, <i>radius</i>, <i>boolean both_directions</i> )
+<a name="recast.addOffMeshConnection" href="API#recast.addOffMeshConnection">#</a> recast.<b>addOffMeshConnection</b>( <i>from_x</i>, <i>from_y</i>, <i>from_z</i>, <i>to_x</i>, <i>to_y</i>, <i>to_z</i>, <i>radius</i>, <i>both_directions</i> )
 
 Add an off-mesh connection. If `both_directions` is true, connection will available in both directions.
 
