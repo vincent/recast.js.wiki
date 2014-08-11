@@ -4,6 +4,20 @@
 
 ***
 
+### Parameters types
+* coordinates and extends are specified in floats, in the geometry datum
+* other values are integers
+* flags are specified in bitmasks combinations of `recast` values:
+
+    recast.FLAG_WALK    
+    recast.FLAG_SWIM    
+    recast.FLAG_DOOR    
+    recast.FLAG_JUMP    
+    recast.FLAG_DISABLED
+    recast.FLAG_ALL
+
+***
+
 <a name="recast.settings" href="API#recast.settings">#</a> recast.<b>settings</b>( <i>options</i> )
 
 Apply new navigation mesh settings. It is required to `build()` the navmesh to have them applied.
@@ -83,13 +97,13 @@ Find all or up to `max` nearest polygons from `near` point. `callback` is called
 
 ***
 
-<a name="recast.setPolyFlags" href="API#recast.setPolyFlags">#</a> recast.<b>setPolyFlags</b>( <i>near_x</i>, <i>near_y</i>, <i>near_z</i>, <i>extend_x</i>, <i>extend_y</i>, <i>extend_z</i>, <i>bitmask flags</i> )
+<a name="recast.setPolyFlags" href="API#recast.setPolyFlags">#</a> recast.<b>setPolyFlags</b>( <i>near_x</i>, <i>near_y</i>, <i>near_z</i>, <i>extend_x</i>, <i>extend_y</i>, <i>extend_z</i>, <i>flags</i> )
 
 Set flags on nearest polygons from `near` point.
 
 ***
 
-<a name="recast.setPolyFlagsByRef" href="API#recast.setPolyFlagsByRef">#</a> recast.<b>setPolyFlagsByRef</b>( <i>polygon_id</i>, <i>bitmask flags</i> )
+<a name="recast.setPolyFlagsByRef" href="API#recast.setPolyFlagsByRef">#</a> recast.<b>setPolyFlagsByRef</b>( <i>polygon_id</i>, <i>flags</i> )
 
 Set flags on a single polygon.
 
@@ -153,7 +167,7 @@ Tick the crowd system, and update all its agents positions. It internally emits 
 
 <a name="recast.crowdGetActiveAgents" href="API#recast.crowdGetActiveAgents">#</a> recast.<b>crowdGetActiveAgents</b>( <i>callback</i> )
 
-Retrieve all crowd agents. `callback` is called with 1 argument: an array containing all agents with their position.
+Retrieve all crowd agents. `callback` is called with 1 argument: an array containing all agents with their position, speed, velocity and neighbors count.
 
     callback(agents) {
         agents[0].position      // current position
