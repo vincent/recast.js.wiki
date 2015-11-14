@@ -46,7 +46,7 @@ create a recast worker instance in a `nodejs` environment
 var recast = require('recast.withworker');
 recast = new recast('recast');
 ```
-* create a recast worker instance in a browser (include `/lib/recast.withworker.js`)
+create a recast worker instance in a browser (include `/lib/recast.withworker.js`)
 ```js
 var recast = new Recast('../lib/recast.js', callback);
 ```
