@@ -11,28 +11,46 @@ If you decide to use it to animate your scene characters, it also provides a com
 Assuming you've got an .obj file describing your scene geometry, you can get a Recast instance with:
 
 ```js
-var recast = new Recast();
-recast.OBJLoader( 'path/to/geometry.obj', function () {
-  // recast is ready
+var recast = require('path/to/require'); // nodejs
+// var recast = this.recast; // browser, include lib/recast.js
 
-  // get a random navigable point A
-  recast.getRandomPoint( function (x, y, z) {
+recast.OBJLoader('path/to/geometry.obj', function() {
+  // build the navmesh (buildSolor or buildTiled)
+  recast.buildSolo();
     
+  // get a random navigable point A
+  recast.getRandomPoint(recast.cb(function(x, y, z) {
+
     // find the shortest route from origin to point A
     // we asume 0,0,0 is a navigable point
-    recast.findPath( 0, 0, 0,   x, y, z,   function ( route ) {
-
-      console.log( "The shortest route contains", route.length, "corners" );
-      console.log( "These corners are", route );
-    })
-
-  })
-})
+    recast.findPath(0, 0, 0, x, y, z, 1000, recast.cb(function(path) {
+      console.log('The shortest route contains', path.length, 'corners');
+      console.log('These corners are', path);
+    }));
+  }));
+});
 ```
 
 # API
 
-`new Recast()` Create a new instance
+get a recast instance in a `nodejs` environment
+```js
+var recast = require('recast');
+```
+get a recast instance in a browser (include `/lib/recast.js`)
+```js
+var recast = this.recast;
+```
+create a recast worker instance in a `nodejs` environment
+```js
+var recast = require('recast.withworker');
+recast = new recast('recast');
+```
+* create a recast worker instance in a browser (include `/lib/recast.withworker.js`)
+```js
+var recast = new Recast('../lib/recast.js', callback);
+```
+
 
 ## General
 * [recast.settings](API#recast.settings) - Apply new navigation mesh settings
