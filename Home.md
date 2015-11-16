@@ -11,8 +11,11 @@ If you decide to use it to animate your scene characters, it also provides a com
 Assuming you've got an .obj file describing your scene geometry, you can get a Recast instance with:
 
 ```js
-var recast = require('path/to/require'); // nodejs
-// var recast = this.recast; // browser, include lib/recast.js
+// browser
+var recast = window.recast;
+
+// nodejs
+// var recast = require('path/to/require');
 
 recast.OBJLoader('path/to/geometry.obj', function() {
   // build the navmesh (buildSolor or buildTiled)
@@ -39,7 +42,7 @@ var recast = require('recast');
 ```
 get a recast instance in a browser (include `/lib/recast.js`)
 ```js
-var recast = this.recast;
+var recast = window.recast;
 ```
 create a recast worker instance in a `nodejs` environment
 ```js
