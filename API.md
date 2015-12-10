@@ -100,8 +100,8 @@ Find all or up to `max` nearest polygons from `near` point. `callback` is called
 
 ```js
 callback(polygons) {
-    polygon[0].ref      // the polygon_id,
-    polygon[0].vertices // array of vertices
+    polygons[0].ref      // the polygon_id,
+    polygons[0].vertices // array of vertices
 }
 ```
 
