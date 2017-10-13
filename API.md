@@ -150,7 +150,20 @@ separationWeight: 20.0       // separation factor
 
 <a name="recast.updateCrowdAgentParameters" href="API#recast.updateCrowdAgentParameters">#</a> recast.<b>updateCrowdAgentParameters</b>( <i>agent_id</i>, <i>options</i> )
 
-Update an agent settings.
+Update an agent settings. Options should be 10 consecutive arguments:
+
+      recast.updateCrowdAgentParameters(agentID,
+        newPosition.x,
+        newPosition.y,
+        newPosition.z,
+        newRadius,
+        newHeight,
+        newMaxAcceleration,
+        newMaxSpeed,
+        newUpdateFlags,
+        newSeparationWeight
+      );
+
 
 ***
 
